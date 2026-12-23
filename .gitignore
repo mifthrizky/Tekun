@@ -1,9 +1,12 @@
 node_modules/
 dist/
 *.local
+*.tsbuildinfo
 .DS_Store
 public/models/*.onnx
 public/models/*.task
 public/wasm/
-docs/
+docs/*
+!docs/screenshots/
+
 
