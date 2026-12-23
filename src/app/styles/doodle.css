@@ -1,0 +1,249 @@
+/* Base notebook paper canvas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--ink-black);
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(#ccc 1px, transparent 1px);
+  background-size: 20px 20px;
+  font-family: var(--font-hand);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keyboard focus outline — always visible in pen blue */
+:focus-visible {
+  outline: 3px dashed var(--pen-blue);
+  outline-offset: 3px;
+}
+
+/* Messy hand-drawn border layer — filter only on ::after so text stays sharp */
+.doodle-box {
+  position: relative;
+  isolation: isolate;
+}
+
+.doodle-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--doodle-bg, var(--paper-card));
+  border: 2px solid var(--doodle-border, var(--ink-black));
+  border-radius: var(--wobble);
+  box-shadow: 2px 2px 0 var(--doodle-shadow, var(--ink-black));
+  filter: url(#wavy);
+  pointer-events: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.doodle-box--flat::after {
+  box-shadow: none;
+}
+
+.doodle-box--sticky::after {
+  --doodle-bg: var(--sticky-yellow);
+  box-shadow: 3px 3px 0 rgba(43, 43, 43, 0.25);
+}
+
+.doodle-box--primary::after {
+  --doodle-bg: var(--ink-black);
+  --doodle-border: var(--ink-black);
+  --doodle-shadow: rgba(43, 43, 43, 0.35);
+}
+
+.doodle-box--accent-blue::after {
+  --doodle-border: var(--pen-blue);
+  --doodle-shadow: var(--pen-blue);
+}
+
+.doodle-box--accent-red::after {
+  --doodle-border: var(--pen-red);
+  --doodle-shadow: var(--pen-red);
+}
+
+.doodle-box--accent-green::after {
+  --doodle-border: var(--pen-green);
+  --doodle-shadow: var(--pen-green);
+}
+
+/* Marker highlighter stroke */
+.highlight {
+  display: inline-block;
+  padding: 0 0.25em;
+  transform: rotate(-1deg);
+  background: linear-gradient(transparent 50%, var(--marker-yellow) 50%);
+}
+
+/* Masking tape strip with torn ends — attach to wrappers only, never <video> */
+.tape {
+  position: relative;
+}
+
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 92px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: rgba(244, 232, 184, 0.78);
+  border-top: 1px solid rgba(43, 43, 43, 0.14);
+  border-bottom: 1px solid rgba(43, 43, 43, 0.18);
+  clip-path: polygon(
+    4% 0%,
+    96% 0%,
+    100% 18%,
+    95% 38%,
+    100% 60%,
+    96% 82%,
+    99% 100%,
+    3% 100%,
+    0% 80%,
+    5% 58%,
+    0% 35%,
+    4% 16%
+  );
+  box-shadow: 0 1px 2px rgba(43, 43, 43, 0.12);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Buttons only: playful wiggle on hover */
+@keyframes wiggle {
+  0%,
+  100% {
+    border-radius: var(--wobble);
+  }
+  50% {
+    border-radius: var(--wobble-alt);
+  }
+}
+
+.btn {
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border: none;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn:not(:disabled):hover::after {
+  animation: wiggle 0.6s ease-in-out infinite;
+}
+
+.btn:not(:disabled):active {
+  transform: translate(1px, 1px);
+}
+
+.btn:not(:disabled):active::after {
+  box-shadow: 1px 1px 0 var(--doodle-shadow, var(--ink-black));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled):hover::after {
+    animation: none;
+  }
+  .doodle-box::after {
+    transition: none;
+  }
+}
+
+/* Scribbled scrollbar — intentionally omit scrollbar-width / scrollbar-color for Chrome */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='20'%3E%3Cpath d='M5 0Q9 5 5 10T5 20' fill='none' stroke='%232b2b2b' stroke-width='2'/%3E%3C/svg%3E")
+    repeat-y center;
+}
+
+/* Notebook margin rule & spiral rings */
+.notebook-page {
+  position: relative;
+}
+
+.notebook-margin-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3.25rem;
+  width: 2px;
+  background: var(--margin-line);
+  pointer-events: none;
+}
+
+/* Index tab styling */
+.index-tab {
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.index-tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper-edge);
+  border: 2px solid var(--ink-black);
+  border-bottom: none;
+  border-radius: 14px 18px 0 0 / 12px 10px 0 0;
+  filter: url(#wavy);
+  pointer-events: none;
+}
+
+.index-tab[aria-selected="true"]::after {
+  background: var(--paper-card);
+  bottom: -2px;
+}
+
+/* Clean, unrotated, non-filtered video/preview frame */
+.camera-frame {
+  border: 2px solid var(--ink-black);
+  border-radius: 6px;
+  background: #f3ead3;
+  box-shadow: 2px 2px 0 var(--ink-black);
+}
+
+/* Sketchbook form input — never rotated */
+.sketch-input {
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  background: var(--paper-card);
+  color: var(--ink-black);
+  border: 2px solid var(--ink-black);
+  border-radius: 8px 12px 10px 6px / 10px 6px 12px 8px;
+  font-family: var(--font-hand);
+  font-size: 1.125rem;
+}
+
+.sketch-input:focus-visible {
+  outline: 3px dashed var(--pen-blue);
+  outline-offset: 2px;
+}

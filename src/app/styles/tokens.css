@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --ink-black: #2b2b2b;
+  --ink-muted: #5a554c;
+  --paper-bg: #fdf6e3;
+  --paper-card: #fffdf6;
+  --paper-edge: #e8dfc8;
+  --margin-line: rgba(179, 56, 44, 0.28);
+  --sticky-yellow: #fff6b3;
+  --marker-yellow: rgba(255, 255, 0, 0.4);
+  --pen-red: #b3382c; /* alerts */
+  --pen-blue: #2456a6; /* links, keyboard focus, breaks */
+  --pen-green: #2f6b3a; /* focused, camera on */
+
+  --font-hand: "Patrick Hand", "Gochi Hand", cursive;
+  --font-marker: "Permanent Marker", cursive;
+
+  --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --wobble-alt: 15px 225px 15px 255px / 255px 15px 225px 15px;
+}
+
+@theme {
+  --color-ink: var(--ink-black);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper-bg);
+  --color-paper-card: var(--paper-card);
+  --color-paper-edge: var(--paper-edge);
+  --color-sticky: var(--sticky-yellow);
+  --color-pen-red: var(--pen-red);
+  --color-pen-blue: var(--pen-blue);
+  --color-pen-green: var(--pen-green);
+
+  --font-hand: var(--font-hand);
+  --font-marker: var(--font-marker);
+}
